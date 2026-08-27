@@ -6360,7 +6360,17 @@ if(
     total
 
   };
-
+// GOOGLE ADS - COTIZACIÓN GENERADA
+if (typeof gtag === 'function') {
+  gtag('event', 'generate_lead', {
+    value: Number(total) || 0,
+    currency: 'USD',
+    origin: origin,
+    destination: destination,
+    passengers: passengers,
+    trip_type: tripType
+  });
+}
 
   $("#routeResult")
   .textContent =
@@ -6793,7 +6803,25 @@ Conserva el código para darle seguimiento desde esta misma página.`;
     'currency': 'USD',
     'transaction_id': code
 });
-
+// GA4 - RESERVA GENERADA CORRECTAMENTE
+gtag('event', 'generate_lead', {
+    'value': Number(q.total) || 0,
+    'currency': 'USD',
+    'transaction_id': code,
+    'origin': q.origin,
+    'destination': q.destination,
+    'passengers': q.passengers,
+    'trip_type': q.tripType
+});
+// META - RESERVA GENERADA CORRECTAMENTE
+if (typeof fbq === 'function') {
+  fbq('track', 'Lead', {
+    content_name: 'Reserva de traslado',
+    content_category: 'Transporte privado',
+    value: Number(q.total) || 0,
+    currency: 'USD'
+  });
+}
 
     const adminNotice =
 `🔔 NUEVA RESERVA
@@ -7247,16 +7275,16 @@ document.addEventListener('click', function (event) {
   const texto = (elemento.textContent || '').trim().toLowerCase();
   const enlace = (elemento.getAttribute('href') || '').toLowerCase();
 
-  /* Clic en el botón de reserva */
-  if (
-    texto === 'reservar' ||
-    texto.includes('generar reserva') ||
-    texto.includes('confirmar reserva')
-  ) {
-    fbq('track', 'Lead', {
-      content_name: 'Solicitud de reserva web'
-    });
-  }
+/* Clic en el botón de reserva */
+if (
+  texto === 'reservar' ||
+  texto.includes('generar reserva') ||
+  texto.includes('confirmar reserva')
+) {
+  fbq('track', 'Lead', {
+    content_name: 'Solicitud de reserva web'
+  });
+}
 
   /* Clic en cualquier enlace de WhatsApp */
   if (
