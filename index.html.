@@ -6815,13 +6815,15 @@ gtag('event', 'generate_lead', {
 });
 // META - RESERVA GENERADA CORRECTAMENTE
 if (typeof fbq === 'function') {
-  fbq('track', 'Lead', {
+  fbq('track', 'Purchase', {
     content_name: 'Reserva de traslado',
     content_category: 'Transporte privado',
     value: Number(q.total) || 0,
-    currency: 'USD'
+    currency: 'USD',
+    order_id: code
   });
 }
+
 
     const adminNotice =
 `🔔 NUEVA RESERVA
@@ -7265,7 +7267,7 @@ document.getElementById("trackForm")?.addEventListener("submit", async (event)=>
   }
 });
 </script>
-   <!-- Eventos de conversión para Meta Pixel -->
+  <!-- Eventos secundarios para Meta Pixel -->
 <script>
 document.addEventListener('click', function (event) {
   const elemento = event.target.closest('a, button');
@@ -7274,17 +7276,6 @@ document.addEventListener('click', function (event) {
 
   const texto = (elemento.textContent || '').trim().toLowerCase();
   const enlace = (elemento.getAttribute('href') || '').toLowerCase();
-
-/* Clic en el botón de reserva */
-if (
-  texto === 'reservar' ||
-  texto.includes('generar reserva') ||
-  texto.includes('confirmar reserva')
-) {
-  fbq('track', 'Lead', {
-    content_name: 'Solicitud de reserva web'
-  });
-}
 
   /* Clic en cualquier enlace de WhatsApp */
   if (
@@ -7298,7 +7289,8 @@ if (
   }
 });
 </script>
-<!-- Fin de eventos de conversión -->
+<!-- Fin de eventos secundarios -->
+
    
 </body>
 </html>
