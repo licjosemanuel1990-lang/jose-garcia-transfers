@@ -1,24 +1,20 @@
 <!DOCTYPE html> 
 <html lang="es">
 <head>
-   <!-- Google Analytics -->
+  <!-- Google tag: GA4 + Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXVY0VFY9Q"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-DXVY0VFY9Q');
-</script>
-   
-   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18397905943"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
+  // Google Analytics 4
+  gtag('config', 'G-DXVY0VFY9Q');
+
+  // Google Ads
   gtag('config', 'AW-18397905943');
 </script>
+
 
    <!-- Meta Pixel -->
 <script>
@@ -6804,15 +6800,25 @@ Conserva el código para darle seguimiento desde esta misma página.`;
     'transaction_id': code
 });
 // GA4 - RESERVA GENERADA CORRECTAMENTE
-gtag('event', 'generate_lead', {
-    'value': Number(q.total) || 0,
-    'currency': 'USD',
-    'transaction_id': code,
-    'origin': q.origin,
-    'destination': q.destination,
-    'passengers': q.passengers,
-    'trip_type': q.tripType
+gtag('event', 'purchase', {
+  transaction_id: code,
+  value: Number(q.total) || 0,
+  currency: 'USD',
+  origin: q.origin,
+  destination: q.destination,
+  passengers: q.passengers,
+  trip_type: q.tripType,
+  items: [
+    {
+      item_id: 'private_transfer',
+      item_name: `${q.origin} → ${q.destination}`,
+      item_category: 'Transporte privado',
+      price: Number(q.total) || 0,
+      quantity: 1
+    }
+  ]
 });
+
 // META - RESERVA GENERADA CORRECTAMENTE
 if (typeof fbq === 'function') {
   fbq('track', 'Purchase', {
