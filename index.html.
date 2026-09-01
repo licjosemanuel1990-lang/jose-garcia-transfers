@@ -2573,6 +2573,942 @@ body{background:#fff;color:var(--xink)}
 @media(prefers-reduced-motion:reduce){.jg-flying-plane,.jg-dynamic-message span,.jg-routes-track{animation:none!important}.jg-dynamic-message span:first-child{opacity:1!important;transform:none!important}}
 </style>
 
+
+<style id="jg-hero-premium-3d-2026">
+/* PORTADA PREMIUM - SOLO CAMBIOS VISUALES. No toca analítica, reservas ni integraciones. */
+.hero{
+  min-height:720px!important;
+  background-image:
+    linear-gradient(90deg,rgba(1,12,30,.94) 0%,rgba(2,24,48,.83) 34%,rgba(2,27,52,.50) 58%,rgba(0,16,34,.22) 100%),
+    url('https://images.unsplash.com/photo-1773063449875-332dff62b6e3?auto=format&fit=crop&fm=jpg&q=88&w=2200')!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-attachment:scroll!important;
+}
+.hero::before{
+  background:
+    radial-gradient(circle at 73% 32%,rgba(255,145,0,.24),transparent 25%),
+    linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,7,20,.28))!important;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 36%,rgba(255,255,255,.06) 48%,transparent 58%),
+    linear-gradient(180deg,transparent 64%,rgba(0,8,22,.42) 100%)!important;
+  background-size:220% 100%,100% 100%;
+  animation:jgHeroLightSweep 10s ease-in-out infinite;
+}
+@keyframes jgHeroLightSweep{
+  0%,18%{background-position:180% 0,0 0}
+  56%,100%{background-position:-110% 0,0 0}
+}
+.hero-copy{position:relative!important;z-index:4!important;perspective:900px}
+.hero h1{
+  position:relative!important;
+  z-index:4!important;
+  max-width:700px!important;
+  margin-bottom:22px!important;
+  color:#fff!important;
+  background:transparent!important;
+  font-size:clamp(47px,5.4vw,77px)!important;
+  line-height:.96!important;
+  letter-spacing:-2.7px!important;
+  font-weight:950!important;
+  -webkit-text-stroke:.45px rgba(255,255,255,.88);
+  text-shadow:
+    0 1px 0 #d9e4ef,
+    0 2px 0 #b6c6d7,
+    0 3px 0 #8ea2b9,
+    0 4px 0 #62778f,
+    0 5px 0 #40566f,
+    0 8px 12px rgba(0,0,0,.52),
+    0 18px 34px rgba(0,0,0,.38),
+    0 0 34px rgba(255,145,0,.16)!important;
+  transform:rotateX(1.5deg) translateZ(0);
+  animation:jgTitleFloat 5.8s ease-in-out infinite;
+}
+.hero h1::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-14px;
+  width:min(255px,44%);
+  height:4px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#ff8a00,#ffb13b,transparent);
+  box-shadow:0 0 18px rgba(255,138,0,.75);
+}
+@keyframes jgTitleFloat{
+  0%,100%{transform:translateY(0) rotateX(1.5deg)}
+  50%{transform:translateY(-4px) rotateX(1.5deg)}
+}
+.hero-copy>p{
+  max-width:610px!important;
+  color:#f5f8fc!important;
+  font-size:18px!important;
+  line-height:1.55!important;
+  font-weight:650!important;
+  text-shadow:0 3px 12px rgba(0,0,0,.55)!important;
+}
+.eyebrow{
+  background:rgba(4,20,43,.72)!important;
+  border:1px solid rgba(255,164,38,.65)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 0 18px rgba(255,145,0,.07)!important;
+  color:#fff!important;
+}
+.jg-dynamic-message{
+  color:#ff9a0b!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 18px rgba(255,145,0,.18)!important;
+}
+.hero-beneficio{
+  text-shadow:0 2px 10px rgba(0,0,0,.55);
+}
+.cotizador{
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 34px 90px rgba(0,0,0,.40),0 0 0 1px rgba(255,145,0,.08)!important;
+  backdrop-filter:blur(9px);
+}
+.jg-flying-plane{
+  font-size:32px!important;
+  color:#ff9a08!important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(255,145,0,.35))!important;
+}
+@media(max-width:820px){
+  .hero{min-height:auto!important;background-position:58% center!important}
+  .hero h1{font-size:clamp(42px,10.8vw,61px)!important;letter-spacing:-1.8px!important}
+}
+@media(max-width:560px){
+  .hero{background-position:62% center!important}
+  .hero h1{font-size:clamp(38px,11.4vw,53px)!important;line-height:1!important}
+  .hero h1::after{bottom:-10px;height:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::after,.hero h1{animation:none!important}
+}
+</style>
+
+<style id="jg-dynamic-hero-v2">
+/* PORTADA DINÁMICA V2 — sólo presentación; no toca medición ni lógica del cotizador */
+.hero{
+  background:none!important;
+  min-height:640px!important;
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+.jg-hero-slides{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#061b30}
+.jg-hero-slide{position:absolute;inset:-2%;opacity:0;background-size:cover;background-position:center;transform:scale(1.035);animation:jgHeroCrossfade 18s infinite ease-in-out;will-change:opacity,transform}
+.jg-hero-slide:nth-child(1){background-image:url('https://cdn.dwjvipservices.com/MG_4296_ed3ae56b56.jpg');animation-delay:0s;background-position:center 52%}
+.jg-hero-slide:nth-child(2){background-image:url('https://brasilpasseiospuntacana.com.br/images/entity/entity-161/product/product-13204/photo/van-h1.webp');animation-delay:2s;background-position:center 55%}
+.jg-hero-slide:nth-child(3){background-image:url('https://www.pelago.com/img/products/DO-Dominican%20Republic/pcrt-transfer-from-punta-cana-airport-to-hotel/bc470824-97cb-48ae-8d78-4f8dec8ccaa0_pcrt-transfer-from-punta-cana-airport-to-hotel.jpg');animation-delay:4s;background-position:center 50%}
+@keyframes jgHeroCrossfade{
+  0%{opacity:0;transform:scale(1.06)}
+  8%,30%{opacity:1;transform:scale(1)}
+  38%,100%{opacity:0;transform:scale(1.035)}
+}
+.hero::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;background:linear-gradient(90deg,rgba(2,16,31,.93) 0%,rgba(3,28,52,.82) 38%,rgba(3,26,47,.52) 64%,rgba(2,17,32,.28) 100%)!important;pointer-events:none!important}
+.hero::before{content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;background:radial-gradient(circle at 26% 38%,rgba(255,130,0,.13),transparent 36%),linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.30))!important;pointer-events:none!important}
+.hero-grid{z-index:3!important}
+
+/* Frase de ruta con avión integrado */
+.jg-airport-route{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:16px 0 8px;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(4,18,34,.54);backdrop-filter:blur(7px);box-shadow:0 8px 24px rgba(0,0,0,.22);color:#f4f7fb;font-size:14px;font-weight:800;letter-spacing:.2px}
+.jg-airport-route .jg-from,.jg-airport-route .jg-to{color:#fff;white-space:nowrap}
+.jg-flight-track{position:relative;width:122px;height:25px;flex:0 0 122px}
+.jg-flight-track::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:1px;background:linear-gradient(90deg,rgba(255,145,0,.2),rgba(255,164,41,.95),rgba(255,145,0,.2));transform:translateY(-50%)}
+.jg-flight-track::after{content:"• • • • •";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.48);font-size:10px;letter-spacing:8px;overflow:hidden}
+.jg-route-plane{position:absolute;left:0;top:50%;z-index:2;color:#ff9418;font-size:22px;filter:drop-shadow(0 4px 7px rgba(0,0,0,.5));transform:translateY(-50%) rotate(7deg);animation:jgPlaneRoute 3.8s ease-in-out infinite alternate}
+@keyframes jgPlaneRoute{0%{left:0;transform:translateY(-50%) rotate(4deg)}100%{left:96px;transform:translateY(-50%) rotate(10deg)}}
+.jg-flying-plane{display:none!important}
+
+/* Título premium: naranja/dorado, no blanco plano */
+.hero h1{
+  max-width:720px!important;
+  color:#ff8a00!important;
+  background:linear-gradient(180deg,#ffd27a 0%,#ff9a16 34%,#ff7200 72%,#ff5900 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 4px 0 rgba(72,31,0,.66)) drop-shadow(0 12px 18px rgba(0,0,0,.52));
+  -webkit-text-stroke:.35px rgba(255,233,190,.42);
+  letter-spacing:-2.1px!important;
+}
+.hero h1::after{content:"";display:block;width:132px;height:4px;margin-top:17px;border-radius:999px;background:linear-gradient(90deg,#ff7a00,#ffd46a,transparent);box-shadow:0 0 18px rgba(255,131,0,.34)}
+.hero-copy>p{color:#f7f9fc!important;max-width:570px!important;font-size:18px!important;line-height:1.5!important;text-shadow:0 3px 13px rgba(0,0,0,.62)!important}
+.jg-dynamic-message{margin-top:2px!important;color:#ffd07a!important;font-size:15px!important}
+.hero-beneficio{color:#fff!important}
+.jg-hero-vehicle{display:none!important}
+.jg-trust-card{bottom:2px!important}
+
+/* Cotizador ligeramente más premium sobre las fotos */
+.cotizador{background:rgba(255,255,255,.965)!important;box-shadow:0 32px 82px rgba(0,0,0,.44),0 0 0 1px rgba(255,255,255,.52)!important}
+
+@media(max-width:820px){
+  .hero{min-height:auto!important}
+  .jg-hero-slide:nth-child(1){background-position:62% center}
+  .jg-hero-slide:nth-child(2){background-position:62% center}
+  .jg-hero-slide:nth-child(3){background-position:65% center}
+  .hero::after{background:linear-gradient(180deg,rgba(2,17,32,.86) 0%,rgba(2,17,32,.72) 58%,rgba(2,17,32,.88) 100%)!important}
+  .jg-airport-route{font-size:12px;gap:8px}
+  .jg-flight-track{width:92px;flex-basis:92px}
+  @keyframes jgPlaneRoute{0%{left:0;transform:translateY(-50%) rotate(4deg)}100%{left:66px;transform:translateY(-50%) rotate(10deg)}}
+  .hero h1{font-size:clamp(39px,10.5vw,58px)!important;letter-spacing:-1.4px!important}
+}
+@media(max-width:560px){
+  .jg-airport-route{width:100%;justify-content:center;padding:8px 10px}.jg-airport-route .jg-from,.jg-airport-route .jg-to{font-size:11px}
+  .jg-flight-track{width:76px;flex-basis:76px}
+  @keyframes jgPlaneRoute{0%{left:0;transform:translateY(-50%) rotate(4deg)}100%{left:50px;transform:translateY(-50%) rotate(10deg)}}
+  .hero h1{font-size:clamp(36px,11vw,49px)!important;line-height:1.02!important}
+  .hero-copy>p{font-size:15.5px!important}
+}
+@media(prefers-reduced-motion:reduce){.jg-hero-slide{animation:none!important}.jg-hero-slide:first-child{opacity:1!important}.jg-route-plane{animation:none!important;left:42%!important}}
+</style>
+
+<style id="jg-final-airport-story-v3">
+/* =========================================================
+   PORTADA V3 — SOLO PRESENTACIÓN
+   No modifica Meta, Google Ads, GA4, Supabase ni reservas.
+========================================================= */
+
+/* HERO Y COTIZADOR: tamaño estable, sin desplazamientos */
+.hero{
+  min-height:780px!important;
+}
+.hero-grid{
+  align-items:start!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(440px,520px)!important;
+  gap:52px!important;
+  padding:52px 0 58px!important;
+}
+.hero-copy{
+  max-width:710px!important;
+  padding-top:10px!important;
+}
+.cotizador{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  left:auto!important;
+  transform:none!important;
+  translate:none!important;
+  margin:0!important;
+  width:100%!important;
+  max-width:520px!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  align-self:start!important;
+  justify-self:end!important;
+  padding:25px 27px!important;
+}
+
+/* TÍTULO ORO METÁLICO */
+.hero h1{
+  max-width:690px!important;
+  margin:16px 0 18px!important;
+  font-size:clamp(43px,4.8vw,66px)!important;
+  line-height:.99!important;
+  letter-spacing:-1.8px!important;
+  font-weight:950!important;
+
+  color:#d8a52e!important;
+  background:
+    linear-gradient(
+      180deg,
+      #fff7c7 0%,
+      #f9df82 14%,
+      #e9c45d 31%,
+      #c89322 53%,
+      #f3d56d 70%,
+      #a96f09 87%,
+      #f5d978 100%
+    )!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:.45px rgba(255,238,171,.48)!important;
+  filter:
+    drop-shadow(0 2px 0 rgba(83,52,0,.95))
+    drop-shadow(0 5px 0 rgba(51,31,0,.72))
+    drop-shadow(0 12px 18px rgba(0,0,0,.55))!important;
+  text-shadow:none!important;
+  animation:jgGoldBreath 5.6s ease-in-out infinite!important;
+}
+.hero h1::after{
+  width:180px!important;
+  height:4px!important;
+  margin-top:15px!important;
+  background:linear-gradient(90deg,#8c5b08,#f9d86a,#fff2aa,#b67c12,transparent)!important;
+  box-shadow:0 0 18px rgba(232,190,71,.42)!important;
+}
+@keyframes jgGoldBreath{
+  0%,100%{filter:drop-shadow(0 2px 0 rgba(83,52,0,.95)) drop-shadow(0 5px 0 rgba(51,31,0,.72)) drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+  50%{filter:drop-shadow(0 2px 0 rgba(83,52,0,.95)) drop-shadow(0 5px 0 rgba(51,31,0,.72)) drop-shadow(0 14px 21px rgba(0,0,0,.58)) drop-shadow(0 0 12px rgba(246,210,104,.18))}
+}
+
+/* HISTORIA ANIMADA: avión aterriza -> pasajeros -> van */
+.jg-airport-route{display:none!important}
+.jg-transfer-story{
+  width:min(100%,650px);
+  margin:13px 0 6px;
+  padding:11px 14px 10px;
+  border:1px solid rgba(244,211,111,.34);
+  border-radius:15px;
+  background:linear-gradient(180deg,rgba(5,20,38,.66),rgba(3,16,31,.54));
+  backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 22px rgba(227,183,63,.05),0 10px 28px rgba(0,0,0,.18);
+  overflow:hidden;
+}
+.jg-story-copy{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#f7e6a0;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.1px;
+  margin-bottom:4px;
+  white-space:nowrap;
+}
+.jg-story-copy strong{color:#d7a92e;font-size:14px}
+
+.jg-airport-scene{
+  position:relative;
+  height:64px;
+  overflow:hidden;
+}
+.jg-scene-sky{
+  position:absolute;
+  left:0;right:0;top:0;
+  height:36px;
+}
+.jg-scene-plane{
+  position:absolute;
+  left:-42px;
+  top:-4px;
+  font-size:28px;
+  color:#e4bd4f;
+  filter:drop-shadow(0 4px 5px rgba(0,0,0,.42));
+  transform:rotate(10deg);
+  animation:jgLandPlane 8s ease-in-out infinite;
+}
+@keyframes jgLandPlane{
+  0%{left:-42px;top:-8px;opacity:0;transform:rotate(12deg) scale(.92)}
+  8%{opacity:1}
+  42%{left:43%;top:19px;opacity:1;transform:rotate(3deg) scale(1)}
+  52%,78%{left:48%;top:21px;opacity:1;transform:rotate(0) scale(.92)}
+  88%,100%{left:48%;top:21px;opacity:0;transform:scale(.9)}
+}
+.jg-terminal{
+  position:absolute;
+  right:10px;
+  top:12px;
+  width:50px;
+  height:26px;
+  border:1px solid rgba(244,211,111,.5);
+  border-bottom:0;
+  border-radius:6px 6px 0 0;
+  color:#f2d978;
+  font-size:10px;
+  font-weight:950;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  letter-spacing:1px;
+  background:rgba(7,30,54,.8);
+}
+.jg-terminal::before{
+  content:"";
+  position:absolute;
+  left:7px;right:7px;bottom:4px;
+  height:6px;
+  background:repeating-linear-gradient(90deg,rgba(236,205,111,.55) 0 5px,transparent 5px 8px);
+}
+.jg-runway{
+  position:absolute;
+  left:0;right:0;bottom:9px;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#b98c25 12%,#efd477 50%,#b98c25 88%,transparent);
+}
+.jg-runway::after{
+  content:"";
+  position:absolute;
+  left:8%;right:8%;top:7px;
+  height:1px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.46) 0 12px,transparent 12px 23px);
+}
+
+/* Pasajeros: aparecen después del aterrizaje y caminan a la van */
+.jg-passenger{
+  position:absolute;
+  bottom:11px;
+  width:12px;
+  height:27px;
+  opacity:0;
+  z-index:4;
+}
+.jg-head{
+  position:absolute;
+  width:7px;height:7px;
+  left:2px;top:0;
+  border-radius:50%;
+  background:#f6dda0;
+}
+.jg-body{
+  position:absolute;
+  width:8px;height:15px;
+  left:1.5px;top:8px;
+  border-radius:5px 5px 2px 2px;
+  background:#d7a52f;
+}
+.jg-passenger-one{left:51%;animation:jgWalkOne 8s linear infinite}
+.jg-passenger-two{left:54%;animation:jgWalkTwo 8s linear infinite}
+@keyframes jgWalkOne{
+  0%,49%{opacity:0;transform:translateX(0)}
+  54%{opacity:1;transform:translateX(0)}
+  75%{opacity:1;transform:translateX(105px)}
+  79%,100%{opacity:0;transform:translateX(112px)}
+}
+@keyframes jgWalkTwo{
+  0%,52%{opacity:0;transform:translateX(0)}
+  57%{opacity:1;transform:translateX(0)}
+  77%{opacity:1;transform:translateX(92px)}
+  81%,100%{opacity:0;transform:translateX(100px)}
+}
+
+/* Van: espera, recibe pasajeros y sale */
+.jg-scene-van{
+  position:absolute;
+  right:63px;
+  bottom:11px;
+  width:62px;
+  height:31px;
+  z-index:5;
+  animation:jgVanDeparture 8s ease-in-out infinite;
+}
+.jg-van-body{
+  position:absolute;
+  left:0;right:0;bottom:4px;
+  height:22px;
+  border-radius:6px 9px 4px 4px;
+  background:linear-gradient(180deg,#e7c759,#a87710);
+  box-shadow:inset 0 -4px 0 rgba(73,45,0,.25),0 4px 8px rgba(0,0,0,.3);
+}
+.jg-van-body::before{
+  content:"";
+  position:absolute;
+  left:7px;top:-6px;
+  width:39px;height:10px;
+  border-radius:7px 8px 0 0;
+  background:linear-gradient(180deg,#f0d878,#b58318);
+}
+.jg-van-window{
+  position:absolute;
+  top:4px;
+  height:9px;
+  background:#0f2c42;
+  border:1px solid rgba(255,255,255,.16);
+  z-index:2;
+}
+.jg-window-one{left:11px;width:17px}
+.jg-window-two{left:31px;width:15px}
+.jg-wheel{
+  position:absolute;
+  bottom:0;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#10161d;
+  border:2px solid #796329;
+  z-index:3;
+}
+.jg-wheel-one{left:9px}.jg-wheel-two{right:8px}
+@keyframes jgVanDeparture{
+  0%,75%{transform:translateX(0);opacity:1}
+  82%{transform:translateX(5px);opacity:1}
+  100%{transform:translateX(155px);opacity:0}
+}
+
+/* FORMULARIO: sin animaciones o transforms heredados */
+.cotizador,
+.cotizador *{
+  animation-name:none;
+}
+.cotizador form{
+  transform:none!important;
+  position:static!important;
+}
+.cotizador .form-grid{
+  transform:none!important;
+}
+.cotizador h2{font-size:30px!important}
+.cotizador-titulo{margin-bottom:15px!important}
+
+/* Mejora de tarjetas de destinos */
+.jg-route-img[aria-label="San Pedro de Macorís"]{
+  background-position:center 48%!important;
+}
+.jg-route-img[aria-label="La Romana"]{
+  background-position:center 45%!important;
+}
+
+/* Responsive */
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(400px,470px)!important;gap:34px!important}
+  .hero h1{font-size:clamp(41px,5vw,58px)!important}
+  .cotizador{max-width:470px!important}
+}
+@media(max-width:820px){
+  .hero{min-height:auto!important}
+  .hero-grid{grid-template-columns:1fr!important}
+  .cotizador{max-width:100%!important;justify-self:stretch!important;margin-top:18px!important}
+  .jg-transfer-story{width:100%}
+  .jg-story-copy{font-size:11px;gap:6px}
+  .hero h1{font-size:clamp(38px,9.8vw,55px)!important}
+}
+@media(max-width:560px){
+  .hero-grid{padding-top:34px!important}
+  .hero h1{font-size:clamp(35px,10.6vw,48px)!important;letter-spacing:-1px!important}
+  .jg-transfer-story{padding:9px 10px}
+  .jg-story-copy span:nth-of-type(2){display:none}
+  .jg-story-copy strong:nth-of-type(2){display:none}
+  .jg-airport-scene{height:60px}
+  .jg-scene-van{right:35px}
+  .jg-terminal{right:4px}
+  .cotizador{padding:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1,.jg-scene-plane,.jg-passenger,.jg-scene-van{animation:none!important}
+  .jg-scene-plane{left:43%;top:19px;opacity:1}
+  .jg-passenger{opacity:1}
+}
+</style>
+
+
+<style id="jg-hero-brightness-v4">
+/* PORTADA MÁS CLARA — solo presentación */
+.hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(2,14,27,.42) 0%,
+      rgba(2,14,27,.25) 42%,
+      rgba(2,14,27,.12) 68%,
+      rgba(2,14,27,.20) 100%
+    )!important;
+}
+.hero::after{
+  background:
+    radial-gradient(circle at 24% 34%, rgba(255,225,145,.13), transparent 34%),
+    linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.15))!important;
+  opacity:1!important;
+}
+.jg-hero-slide,
+.hero-bg,
+.hero-background{
+  filter:brightness(1.16) saturate(1.08) contrast(1.02)!important;
+}
+.hero-copy{
+  text-shadow:0 2px 10px rgba(0,0,0,.42);
+}
+.hero h1{
+  filter:
+    drop-shadow(0 2px 0 rgba(83,52,0,.92))
+    drop-shadow(0 5px 0 rgba(51,31,0,.64))
+    drop-shadow(0 10px 15px rgba(0,0,0,.45))!important;
+}
+@media(max-width:820px){
+  .hero::before{
+    background:linear-gradient(180deg,
+      rgba(2,14,27,.28) 0%,
+      rgba(2,14,27,.17) 47%,
+      rgba(2,14,27,.30) 100%
+    )!important;
+  }
+}
+</style>
+
+
+<style id="jg-sdq-executive-v5">
+/* ==========================================================
+   V5 — PORTADA SDQ REAL + TRANSICIÓN 2s + BOTONES EJECUTIVOS
+   Capa visual únicamente.
+========================================================== */
+
+/* 3 imágenes / 6 segundos = cambio visible cada ~2 segundos */
+.jg-hero-slide{
+  animation:jgHeroCrossfadeFast 6s infinite ease-in-out!important;
+  transform:scale(1.018)!important;
+}
+.jg-hero-slide:nth-child(1){animation-delay:0s!important}
+.jg-hero-slide:nth-child(2){animation-delay:2s!important}
+.jg-hero-slide:nth-child(3){animation-delay:4s!important}
+
+@keyframes jgHeroCrossfadeFast{
+  0%{opacity:0;transform:scale(1.018)}
+  8%{opacity:1}
+  30%{opacity:1;transform:scale(1.045)}
+  39%{opacity:0}
+  100%{opacity:0;transform:scale(1.045)}
+}
+
+/* Mantener las fotos más claras, pero con contraste ejecutivo */
+.hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(2,13,26,.50) 0%,
+      rgba(2,18,34,.30) 42%,
+      rgba(3,22,39,.14) 69%,
+      rgba(2,14,27,.23) 100%
+    )!important;
+}
+.jg-hero-slide{
+  filter:brightness(1.12) saturate(1.04) contrast(1.03)!important;
+}
+
+/* Cotizador: paleta ejecutiva azul noche + oro */
+.cotizador{
+  border:1px solid rgba(189,150,52,.26)!important;
+  box-shadow:
+    0 25px 65px rgba(0,20,45,.28),
+    0 8px 22px rgba(0,0,0,.14),
+    inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.cotizador h2{
+  color:#071b35!important;
+  letter-spacing:-.5px!important;
+}
+.cotizador input,
+.cotizador select,
+.cotizador textarea{
+  border:1px solid #cbd4df!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important;
+  box-shadow:inset 0 1px 2px rgba(8,28,52,.05)!important;
+}
+.cotizador input:focus,
+.cotizador select:focus,
+.cotizador textarea:focus{
+  border-color:#b68a25!important;
+  box-shadow:0 0 0 3px rgba(187,145,41,.13),inset 0 1px 2px rgba(8,28,52,.04)!important;
+}
+
+/* Botón principal 3D ejecutivo */
+.cotizador button[type="submit"],
+.cotizador .btn-primary,
+.cotizador #bookingButton,
+.cotizador .quote-btn{
+  color:#fff7dc!important;
+  font-weight:900!important;
+  letter-spacing:.15px!important;
+  border:1px solid #07182c!important;
+  border-radius:10px!important;
+  background:
+    linear-gradient(180deg,#173a60 0%,#0b2948 52%,#061b32 100%)!important;
+  box-shadow:
+    0 5px 0 #03101f,
+    0 11px 18px rgba(0,20,42,.26),
+    inset 0 1px 0 rgba(255,255,255,.19),
+    inset 0 -1px 0 rgba(0,0,0,.35)!important;
+  transform:translateY(0)!important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease!important;
+}
+.cotizador button[type="submit"]:hover,
+.cotizador .btn-primary:hover,
+.cotizador #bookingButton:hover,
+.cotizador .quote-btn:hover{
+  filter:brightness(1.10)!important;
+  transform:translateY(-2px)!important;
+  box-shadow:
+    0 7px 0 #03101f,
+    0 14px 22px rgba(0,20,42,.30),
+    inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.cotizador button[type="submit"]:active,
+.cotizador .btn-primary:active,
+.cotizador #bookingButton:active,
+.cotizador .quote-btn:active{
+  transform:translateY(4px)!important;
+  box-shadow:
+    0 1px 0 #03101f,
+    0 5px 10px rgba(0,20,42,.22),
+    inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+
+/* Solo ida / Ida y vuelta: botones secundarios 3D */
+.cotizador .trip-type label,
+.cotizador .service-type label,
+.cotizador .radio-option,
+.cotizador .trip-option{
+  border:1px solid #aeb9c6!important;
+  color:#102a45!important;
+  background:linear-gradient(180deg,#fff 0%,#eef2f6 100%)!important;
+  box-shadow:
+    0 3px 0 #aab5c0,
+    0 6px 10px rgba(10,31,54,.10),
+    inset 0 1px 0 #fff!important;
+  border-radius:9px!important;
+}
+.cotizador .trip-type label:has(input:checked),
+.cotizador .service-type label:has(input:checked),
+.cotizador .radio-option:has(input:checked),
+.cotizador .trip-option:has(input:checked){
+  color:#fff4cf!important;
+  border-color:#75520e!important;
+  background:linear-gradient(180deg,#d2aa46 0%,#a87919 56%,#76500c 100%)!important;
+  box-shadow:
+    0 4px 0 #553805,
+    0 8px 13px rgba(77,53,6,.20),
+    inset 0 1px 0 rgba(255,249,212,.60)!important;
+}
+
+/* Si el formulario usa botones directos para tipo de viaje */
+.cotizador .trip-toggle button,
+.cotizador .service-toggle button{
+  color:#102a45!important;
+  border:1px solid #aeb9c6!important;
+  background:linear-gradient(180deg,#fff 0%,#edf1f5 100%)!important;
+  box-shadow:0 3px 0 #aab5c0,0 6px 10px rgba(10,31,54,.10)!important;
+}
+.cotizador .trip-toggle button.active,
+.cotizador .service-toggle button.active{
+  color:#fff5d5!important;
+  border-color:#76520d!important;
+  background:linear-gradient(180deg,#d5ad4b,#a77919 58%,#76500c)!important;
+  box-shadow:0 4px 0 #533704,0 8px 13px rgba(77,53,6,.20)!important;
+}
+
+/* Titulares/accent del formulario en dorado sobrio */
+.cotizador label{
+  color:#10233a!important;
+  font-weight:800!important;
+}
+.cotizador .lock-note,
+.cotizador .secure-note{
+  color:#40526a!important;
+}
+
+@media(max-width:820px){
+  .jg-hero-slide:nth-child(1){background-position:58% center!important}
+  .jg-hero-slide:nth-child(2){background-position:62% center!important}
+  .jg-hero-slide:nth-child(3){background-position:54% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .jg-hero-slide{animation:none!important}
+  .jg-hero-slide:first-child{opacity:1!important}
+}
+</style>
+
+
+<style id="jg-v6-complete-service-form">
+/* ==========================================================
+   V6 — PORTADA QUE REPRESENTA TODO EL NEGOCIO
+   + FORMULARIO MÁS GRANDE Y FÁCIL DE LLENAR
+   Cambios exclusivamente visuales.
+========================================================== */
+
+.jg-service-spectrum{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:10px 0 8px;
+}
+.jg-service-spectrum span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:8px 11px;
+  border-radius:999px;
+  color:#fff4cc;
+  background:rgba(5,22,40,.68);
+  border:1px solid rgba(218,180,72,.34);
+  backdrop-filter:blur(7px);
+  font-size:12px;
+  font-weight:850;
+  box-shadow:0 5px 14px rgba(0,0,0,.16);
+}
+
+/* Portada clara, profesional y legible */
+.hero::before{
+  background:
+    linear-gradient(90deg,
+      rgba(3,15,29,.54) 0%,
+      rgba(3,18,34,.33) 43%,
+      rgba(4,20,36,.16) 68%,
+      rgba(3,16,30,.22) 100%
+    )!important;
+}
+.jg-hero-slide{
+  filter:brightness(1.10) saturate(1.05) contrast(1.02)!important;
+}
+
+/* Formulario más amplio y cómodo */
+.hero-grid{
+  grid-template-columns:minmax(0,1fr) minmax(500px,580px)!important;
+  gap:46px!important;
+}
+.cotizador{
+  max-width:580px!important;
+  padding:30px 31px 31px!important;
+  border-radius:20px!important;
+}
+.cotizador h2{
+  font-size:33px!important;
+  line-height:1.05!important;
+  margin-bottom:5px!important;
+}
+.cotizador .form-grid{
+  gap:17px 18px!important;
+}
+.cotizador label{
+  display:block!important;
+  margin-bottom:7px!important;
+  font-size:13.5px!important;
+  line-height:1.2!important;
+}
+.cotizador input,
+.cotizador select,
+.cotizador textarea{
+  min-height:50px!important;
+  height:50px!important;
+  padding:0 14px!important;
+  font-size:15px!important;
+  border-radius:10px!important;
+}
+.cotizador textarea{
+  height:auto!important;
+  min-height:92px!important;
+  padding-top:12px!important;
+}
+.cotizador input[type="number"]{
+  min-width:0!important;
+}
+.cotizador input::placeholder,
+.cotizador textarea::placeholder{
+  font-size:14px!important;
+  color:#6d7a89!important;
+  opacity:1!important;
+}
+
+/* Radios/toggles más fáciles de tocar */
+.cotizador .trip-type,
+.cotizador .service-type,
+.cotizador .trip-toggle,
+.cotizador .service-toggle{
+  gap:12px!important;
+}
+.cotizador .trip-type label,
+.cotizador .service-type label,
+.cotizador .radio-option,
+.cotizador .trip-option,
+.cotizador .trip-toggle button,
+.cotizador .service-toggle button{
+  min-height:47px!important;
+  padding:10px 14px!important;
+  font-size:14px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+/* CTA principal grande, visible y fácil */
+.cotizador button[type="submit"],
+.cotizador .btn-primary,
+.cotizador #bookingButton,
+.cotizador .quote-btn{
+  min-height:54px!important;
+  height:54px!important;
+  font-size:16px!important;
+  border-radius:11px!important;
+  margin-top:6px!important;
+}
+
+/* Espacio respirable del formulario */
+.cotizador .field,
+.cotizador .form-group{
+  min-width:0!important;
+}
+.cotizador .secure-note,
+.cotizador .lock-note{
+  margin-top:13px!important;
+  font-size:12.5px!important;
+  line-height:1.35!important;
+}
+
+/* Desktop grande */
+@media(min-width:1280px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1.1fr) 580px!important;
+  }
+}
+
+/* Tablet */
+@media(max-width:1050px){
+  .hero-grid{
+    grid-template-columns:minmax(0,1fr) minmax(450px,520px)!important;
+    gap:30px!important;
+  }
+  .cotizador{
+    max-width:520px!important;
+    padding:27px!important;
+  }
+}
+
+/* Móvil: formulario ocupa todo el ancho y campos más grandes */
+@media(max-width:820px){
+  .hero-grid{
+    grid-template-columns:1fr!important;
+  }
+  .cotizador{
+    width:100%!important;
+    max-width:none!important;
+    padding:24px 22px 26px!important;
+  }
+  .cotizador .form-grid{
+    grid-template-columns:1fr!important;
+    gap:15px!important;
+  }
+  .cotizador input,
+  .cotizador select,
+  .cotizador textarea{
+    min-height:52px!important;
+    height:52px!important;
+    font-size:16px!important;
+  }
+  .cotizador textarea{height:auto!important}
+  .cotizador button[type="submit"],
+  .cotizador .btn-primary,
+  .cotizador #bookingButton,
+  .cotizador .quote-btn{
+    min-height:56px!important;
+    height:56px!important;
+    font-size:17px!important;
+  }
+  .jg-service-spectrum{
+    gap:6px;
+  }
+  .jg-service-spectrum span{
+    font-size:11px;
+    padding:7px 9px;
+  }
+}
+
+/* Evitar desplazamientos del formulario */
+.cotizador,
+.cotizador form,
+.cotizador .form-grid{
+  transform:none!important;
+  translate:none!important;
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+}
+</style>
+
 </head>
 <body>
 <!-- =========================================================
@@ -2639,10 +3575,50 @@ WhatsApp
 <!-- =========================================================
      HERO
 ========================================================= -->
-<section class="hero" id="inicio"><span class="jg-flying-plane" aria-hidden="true">✈</span>
+<section class="hero" id="inicio"><div class="jg-hero-slides" aria-hidden="true"><div class="jg-hero-slide"></div><div class="jg-hero-slide"></div><div class="jg-hero-slide"></div></div><span class="jg-flying-plane" aria-hidden="true">✈</span>
 <div class="container hero-grid">
 <div class="hero-copy">
 <div class="eyebrow" data-en="✈ Private transfers across the Dominican Republic" data-es="✈ Traslados privados en toda República Dominicana">✈ Traslados privados en toda República Dominicana</div>
+
+<div class="jg-transfer-story" aria-label="Del avión a tu traslado privado">
+  <div class="jg-story-copy">
+    <span data-es="Llegas al aeropuerto" data-en="You arrive at the airport">Llegas al aeropuerto</span>
+    <strong>→</strong>
+    <span data-es="Te recibimos" data-en="We meet you">Te recibimos</span>
+    <strong>→</strong>
+    <span data-es="Subes a tu van" data-en="You board your van">Subes a tu van</span>
+  </div>
+
+  <div class="jg-airport-scene" aria-hidden="true">
+    <div class="jg-scene-sky">
+      <span class="jg-scene-plane">✈</span>
+    </div>
+    <div class="jg-terminal">SDQ</div>
+    <div class="jg-runway"></div>
+
+    <div class="jg-passenger jg-passenger-one">
+      <span class="jg-head"></span><span class="jg-body"></span>
+    </div>
+    <div class="jg-passenger jg-passenger-two">
+      <span class="jg-head"></span><span class="jg-body"></span>
+    </div>
+
+    <div class="jg-scene-van">
+      <span class="jg-van-body"></span>
+      <span class="jg-van-window jg-window-one"></span>
+      <span class="jg-van-window jg-window-two"></span>
+      <span class="jg-wheel jg-wheel-one"></span>
+      <span class="jg-wheel jg-wheel-two"></span>
+    </div>
+  </div>
+</div>
+
+<div class="jg-service-spectrum" aria-label="Tipos de traslado">
+  <span>✈ Aeropuertos</span>
+  <span>🏨 Hoteles</span>
+  <span>📍 Traslados nacionales</span>
+  <span>🌴 Destinos turísticos</span>
+</div>
 <h1 data-en="Private transfers to and from airports across the Dominican Republic" data-es="Traslados privados desde y hacia los aeropuertos de República Dominicana">
     Traslados privados desde y hacia los aeropuertos de República Dominicana
 </h1>
@@ -2978,11 +3954,11 @@ WHATSAPP
 <div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
 </article>
 <article class="jg-route-card">
-<div class="jg-route-img" role="img" aria-label="San Pedro de Macorís" style="background-image:url('https://www.diariolibre.com/binrepository/1970x1106/0c41/1970d1024/none/10904/TOTS/8bef5580d6122c564aa60d624ca38914_13789756_20200430151332.jpg')"></div>
+<div class="jg-route-img" role="img" aria-label="San Pedro de Macorís" style="background-image:url('https://images.unsplash.com/photo-1697302555726-7cfe26b9567c?auto=format&fit=crop&fm=jpg&q=82&w=1200')"></div>
 <div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
 </article>
 <article class="jg-route-card">
-<div class="jg-route-img" role="img" aria-label="La Romana" style="background-image:url('https://www.godominicanrepublic.com/content/dam/dominican-republic/destinations/la-romana/la-romana-marina.jpg')"></div>
+<div class="jg-route-img" role="img" aria-label="La Romana" style="background-image:url('https://images.visitarepublicadominicana.org/parque-central-de-la-romana.jpg')"></div>
 <div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$85</b></div></div>
 </article>
 <article class="jg-route-card">
@@ -3014,11 +3990,11 @@ WHATSAPP
 <div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
 </article>
 <article class="jg-route-card">
-<div class="jg-route-img" role="img" aria-label="San Pedro de Macorís" style="background-image:url('https://www.diariolibre.com/binrepository/1970x1106/0c41/1970d1024/none/10904/TOTS/8bef5580d6122c564aa60d624ca38914_13789756_20200430151332.jpg')"></div>
+<div class="jg-route-img" role="img" aria-label="San Pedro de Macorís" style="background-image:url('https://images.unsplash.com/photo-1697302555726-7cfe26b9567c?auto=format&fit=crop&fm=jpg&q=82&w=1200')"></div>
 <div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
 </article>
 <article class="jg-route-card">
-<div class="jg-route-img" role="img" aria-label="La Romana" style="background-image:url('https://www.godominicanrepublic.com/content/dam/dominican-republic/destinations/la-romana/la-romana-marina.jpg')"></div>
+<div class="jg-route-img" role="img" aria-label="La Romana" style="background-image:url('https://images.visitarepublicadominicana.org/parque-central-de-la-romana.jpg')"></div>
 <div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$85</b></div></div>
 </article>
 <article class="jg-route-card">
