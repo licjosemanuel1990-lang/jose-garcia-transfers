@@ -2,21 +2,14 @@
 
 <html lang="es">
 <head>
-<!-- Google Analytics -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-DXVY0VFY9Q"></script>
+<meta charset="utf-8"/>
+<!-- Google Analytics y Google Ads: una sola carga de gtag.js -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DXVY0VFY9Q"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-DXVY0VFY9Q');
-</script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18397905943"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
   gtag('config', 'AW-18397905943');
 </script>
 <!-- Meta Pixel -->
@@ -37,7 +30,106 @@
 <img height="1" src="https://www.facebook.com/tr?id=3258013914351831&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/>
 </noscript>
 <!-- Fin Meta Pixel -->
-<meta charset="utf-8"/>
+<script>
+/* Medición de reservas: valor contratado, pendiente de confirmación/cobro.
+   La cola local confirma la llamada a la etiqueta, no la recepción en Meta/Google. */
+window.JGAnalytics = (function(){
+  const GA4 = "G-DXVY0VFY9Q";
+  const ADS = "AW-18397905943/hnFuCJ69hOQcEJeI58RE";
+  const sent = new Set();
+  const log = [];
+  const debug = new URLSearchParams(location.search).get("jg_debug") === "1";
+  const storageKey = "jg_analytics_bookings_v2";
+  let persisted = [];
+  try{ persisted = JSON.parse(sessionStorage.getItem(storageKey) || "[]"); }catch(error){}
+  if(!Array.isArray(persisted)) persisted = [];
+  persisted.slice(-200).forEach(key => sent.add(key));
+
+  function record(platform, event, status){
+    log.push({platform, event, status, time:new Date().toISOString()});
+    if(log.length > 100) log.shift();
+  }
+  function send(platform, event, params, key, persistent){
+    const token = key ? platform + ":" + event + ":" + key : "";
+    if(token && sent.has(token)) return;
+    try{
+      if(platform === "meta"){
+        if(typeof window.fbq !== "function"){ record(platform,event,"unavailable"); return; }
+        const custom = event === "QuoteCalculated" || event === "QuoteUnavailable";
+        const args = [custom ? "trackCustom" : "track", event, params];
+        if(key) args.push({eventID:key + ":" + event});
+        window.fbq.apply(window,args);
+      }else{
+        if(typeof window.gtag !== "function"){ record(platform,event,"unavailable"); return; }
+        window.gtag("event", event, {
+          ...params,
+          send_to:platform === "ads" ? ADS : GA4,
+          ...(debug && platform === "ga4" ? {debug_mode:true} : {})
+        });
+      }
+      if(token) sent.add(token);
+      if(persistent && token){
+        persisted.push(token);
+        persisted = persisted.slice(-200);
+        try{ sessionStorage.setItem(storageKey,JSON.stringify(persisted)); }catch(error){}
+      }
+      record(platform,event,"queued");
+    }catch(error){ record(platform,event,"error"); }
+  }
+  function valueParams(value){
+    return Number.isFinite(value) && value > 0 ? {value, currency:"USD"} : {};
+  }
+  function items(value){
+    return [{item_id:"private_transfer", item_name:"Traslado privado",
+      item_category:"Transporte", price:value, quantity:1}];
+  }
+  return {
+    log,
+    quote(q){
+      const params = {...valueParams(q.total), content_name:"Tarifa de traslado"};
+      send("meta","QuoteCalculated",params,q.analyticsId);
+      send("ga4","quote_calculated",valueParams(q.total),q.analyticsId);
+    },
+    unavailable(){
+      send("meta","QuoteUnavailable",{content_name:"Ruta sin tarifa"});
+      send("ga4","quote_unavailable",{});
+    },
+    checkout(q){
+      send("meta","InitiateCheckout",{
+        ...valueParams(q.total), content_name:"Reserva de traslado", num_items:1
+      },q.analyticsId);
+      send("ga4","begin_checkout",{
+        ...valueParams(q.total), items:items(q.total)
+      },q.analyticsId);
+    },
+    contact(kind){
+      // Una intención de contacto no equivale a un mensaje enviado ni a una reserva.
+      send("meta","Contact",{content_name:"WhatsApp",contact_type:kind});
+      send("ga4","contact",{method:"WhatsApp",contact_type:kind});
+      if(kind === "custom_quote" || kind === "tour_quote"){
+        send("meta","Lead",{content_name:"Solicitud de cotización",lead_type:kind});
+        send("ga4","generate_lead",{lead_type:kind});
+      }
+    },
+    booked(code, total){
+      const value = Number(total);
+      if(!code || !Number.isFinite(value) || value <= 0) return;
+      const meta = {value,currency:"USD",content_name:"Reserva de traslado",
+        content_category:"Reserva pendiente de confirmación y cobro",num_items:1};
+      // Compatibilidad con el evento seleccionado en la campaña actual.
+      // Purchase y CompleteRegistration describen una sola reserva: no sumarlos.
+      send("meta","CompleteRegistration",{...meta,status:true},code,true);
+      send("meta","Purchase",meta,code,true);
+      send("ads","conversion",{value,currency:"USD",transaction_id:code},code,true);
+      send("ga4","purchase",{value,currency:"USD",transaction_id:code,
+        payment_status:"pending",booking_status:"new",items:items(value)},code,true);
+    }
+  };
+})();
+function registrarReservaMedida(code,total){ window.JGAnalytics.booked(code,total); }
+
+</script>
+
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#062f3d" name="theme-color"/>
 <title>José García | Traslados Privados República Dominicana</title>
@@ -3949,75 +4041,75 @@ WHATSAPP
 <div class="jg-routes-track">
 <article class="jg-route-card">
 <div aria-label="Boca Chica" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=900&amp;q=82')"></div>
-<div class="jg-route-body"><strong>Boca Chica</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$25</b></div></div>
+<div class="jg-route-body"><strong>Boca Chica</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Santo Domingo Centro" class="jg-route-img" role="img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/9e/View_of_Santo_Domingo_Skyline.jpg')"></div>
-<div class="jg-route-body"><strong>Santo Domingo (Centro)</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
+<div class="jg-route-body"><strong>Santo Domingo (Centro)</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Zona Colonial" class="jg-route-img" role="img" style="background-image:url('https://gustavosilvagarcia.com/wp-content/uploads/2022/05/34.-Calle-Las-Damas.-Primera-de-America.png')"></div>
-<div class="jg-route-body"><strong>Zona Colonial</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
+<div class="jg-route-body"><strong>Zona Colonial</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Juan Dolio" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&amp;fit=crop&amp;w=900&amp;q=82')"></div>
-<div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
+<div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="San Pedro de Macorís" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1697302555726-7cfe26b9567c?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200')"></div>
-<div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
+<div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="La Romana" class="jg-route-img" role="img" style="background-image:url('https://images.visitarepublicadominicana.org/parque-central-de-la-romana.jpg')"></div>
-<div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$85</b></div></div>
+<div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Bayahíbe" class="jg-route-img" role="img" style="background-image:url('https://static.alpitour.it/dam/alpitour/racconti/21/magazine/spiagge/550x600_bayahibe_spiaggia_faro.jpg')"></div>
-<div class="jg-route-body"><strong>Bayahíbe</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$90</b></div></div>
+<div class="jg-route-body"><strong>Bayahíbe</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Punta Cana / Bávaro" class="jg-route-img" role="img" style="background-image:url('https://www.beach.com/wp-content/uploads/2025/11/dreamstime_l_246463058-1200x800.jpg')"></div>
-<div class="jg-route-body"><strong>Punta Cana / Bávaro</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$135</b></div></div>
+<div class="jg-route-body"><strong>Punta Cana / Bávaro</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Uvero Alto / Macao" class="jg-route-img" role="img" style="background-image:url('https://a.loveholidays.com/media-library/~production/1d500d49655cdf5ec224fd440e100597a35849a8-3865x2575.jpg')"></div>
-<div class="jg-route-body"><strong>Uvero Alto / Macao</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$155</b></div></div>
+<div class="jg-route-body"><strong>Uvero Alto / Macao</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Boca Chica" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=900&amp;q=82')"></div>
-<div class="jg-route-body"><strong>Boca Chica</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$25</b></div></div>
+<div class="jg-route-body"><strong>Boca Chica</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Santo Domingo Centro" class="jg-route-img" role="img" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/9/9e/View_of_Santo_Domingo_Skyline.jpg')"></div>
-<div class="jg-route-body"><strong>Santo Domingo (Centro)</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
+<div class="jg-route-body"><strong>Santo Domingo (Centro)</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Zona Colonial" class="jg-route-img" role="img" style="background-image:url('https://gustavosilvagarcia.com/wp-content/uploads/2022/05/34.-Calle-Las-Damas.-Primera-de-America.png')"></div>
-<div class="jg-route-body"><strong>Zona Colonial</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
+<div class="jg-route-body"><strong>Zona Colonial</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Juan Dolio" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&amp;fit=crop&amp;w=900&amp;q=82')"></div>
-<div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$40</b></div></div>
+<div class="jg-route-body"><strong>Juan Dolio</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="San Pedro de Macorís" class="jg-route-img" role="img" style="background-image:url('https://images.unsplash.com/photo-1697302555726-7cfe26b9567c?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200')"></div>
-<div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$45</b></div></div>
+<div class="jg-route-body"><strong>San Pedro de Macorís</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="La Romana" class="jg-route-img" role="img" style="background-image:url('https://images.visitarepublicadominicana.org/parque-central-de-la-romana.jpg')"></div>
-<div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$85</b></div></div>
+<div class="jg-route-body"><strong>La Romana</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Bayahíbe" class="jg-route-img" role="img" style="background-image:url('https://static.alpitour.it/dam/alpitour/racconti/21/magazine/spiagge/550x600_bayahibe_spiaggia_faro.jpg')"></div>
-<div class="jg-route-body"><strong>Bayahíbe</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$90</b></div></div>
+<div class="jg-route-body"><strong>Bayahíbe</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Punta Cana / Bávaro" class="jg-route-img" role="img" style="background-image:url('https://www.beach.com/wp-content/uploads/2025/11/dreamstime_l_246463058-1200x800.jpg')"></div>
-<div class="jg-route-body"><strong>Punta Cana / Bávaro</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$135</b></div></div>
+<div class="jg-route-body"><strong>Punta Cana / Bávaro</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 <article class="jg-route-card">
 <div aria-label="Uvero Alto / Macao" class="jg-route-img" role="img" style="background-image:url('https://a.loveholidays.com/media-library/~production/1d500d49655cdf5ec224fd440e100597a35849a8-3865x2575.jpg')"></div>
-<div class="jg-route-body"><strong>Uvero Alto / Macao</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>US$155</b></div></div>
+<div class="jg-route-body"><strong>Uvero Alto / Macao</strong><small class="jg-route-origin">Desde Aeropuerto SDQ</small><div><span>Tarifa desde</span><b>Consultando…</b></div></div>
 </article>
 </div>
 </div>
@@ -5379,6 +5471,7 @@ async function leerRutasSupabase(){
     const respuesta = await fetch(
       `${RUTAS_SUPABASE_URL}/rest/v1/rutas?select=id,origen,destino,distancia_km,duracion_minutos,activa,datos&activa=eq.true`,
       {
+        cache:"no-store",
         headers:{
           "apikey": RUTAS_SUPABASE_KEY,
           "Authorization": `Bearer ${RUTAS_SUPABASE_KEY}`
@@ -5521,9 +5614,35 @@ let LUGARES_ZONAS = [];
 async function recargarRutas(){
     ROUTES = await obtenerRutasAdmin();
     LUGARES_ZONAS = await leerLugaresZonasSupabase();
+    actualizarDestinosPopulares();
+}
+
+function actualizarDestinosPopulares(){
+    document.querySelectorAll(".jg-route-body").forEach(card => {
+        const title = card.querySelector("strong").textContent.trim();
+        const destinations = title.split("/").map(name => name.trim());
+        const prices = destinations
+            .map(name => findRoute("Aeropuerto De Santo Domingo (SDQ)", name))
+            .filter(route => route && Number.isFinite(route.price) && route.price > 0)
+            .map(route => route.price);
+        card.querySelector("div span").textContent = prices.length ? "Tarifa desde" : "Tarifa";
+        card.querySelector("div b").textContent = prices.length
+            ? "US$" + Math.min(...prices).toLocaleString("en-US", {maximumFractionDigits:2})
+            : "Consultar";
+    });
 }
 
 recargarRutas();
+// Actualiza las tarjetas al volver a la página y cada minuto mientras esté visible.
+let refrescandoTarifas = false;
+async function refrescarTarifasVisibles(){
+    if(document.hidden || refrescandoTarifas) return;
+    refrescandoTarifas = true;
+    try{ await recargarRutas(); }
+    finally{ refrescandoTarifas = false; }
+}
+document.addEventListener("visibilitychange", refrescarTarifasVisibles);
+setInterval(refrescarTarifasVisibles, 60000);
 
 /* =========================================================
    VARIABLES DE ESTADO
@@ -5979,6 +6098,8 @@ $$('input[name="trip"]')
    BUSCAR RUTA EXACTA
 ========================================================= */
 const ROUTE_ALIASES = {
+  "aeropuerto de santo domingo (sdq)":
+  "aeropuerto de santo domingo (aila)",
 
   "sdq":
   "aeropuerto de santo domingo (aila)",
@@ -6250,7 +6371,10 @@ $("#quoteForm")
 async function(event){
 
   event.preventDefault();
-
+  if(!this.reportValidity()) return;
+  currentQuote = null;
+  $("#quoteResult").classList.remove("visible");
+  $("#manualQuote").classList.remove("visible");
 
   const origin =
   $("#origin").value;
@@ -6357,7 +6481,7 @@ async function(event){
 
 
   if(!outbound){
-
+    window.JGAnalytics.unavailable();
     const text =
     language === "es"
 
@@ -6485,7 +6609,7 @@ if(
 
 
   currentQuote = {
-
+    analyticsId: "quote-" + (window.crypto?.randomUUID?.() || Date.now() + "-" + Math.random().toString(36).slice(2)),
     origin,
     destination,
     date,
@@ -6651,6 +6775,7 @@ if(
   }
 
 
+  window.JGAnalytics.quote(currentQuote);
   $("#quoteResult")
   .classList
   .add("visible");
@@ -6719,7 +6844,12 @@ function(){
   if(!currentQuote){
     return;
   }
-
+  if(currentQuote.savedCode){
+    $("#bookingModal").classList.add("activo");
+    document.body.classList.add("modal-abierto");
+    return;
+  }
+  window.JGAnalytics.checkout(currentQuote);
 
   const q =
   currentQuote;
@@ -6816,7 +6946,7 @@ async function(event){
 
   event.preventDefault();
 
-  if(!currentQuote) return;
+  if(!currentQuote || currentQuote.savedCode || !this.reportValidity()) return;
 
   const form = this;
   const submitButton = form.querySelector('button[type="submit"]');
@@ -6909,6 +7039,9 @@ async function(event){
       prefer:"return=minimal"
     });
 
+    q.savedCode = code;
+    registrarReservaMedida(code, reservationData.total);
+
     const tripLabel = q.tripType === "roundtrip" ? "Ida y vuelta" : "Solo ida";
 
     const confirmation =
@@ -6946,13 +7079,6 @@ Conserva el código para darle seguimiento desde esta misma página.`;
       status:"Nueva"
     };
 
-     // Event snippet for Solicitar cotización conversion page
-        
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18397905943/hnFuCJ69hOQcEJeI58RE',
-      'value': 1.0,
-      'currency': 'USD'
-  });
 
 
     const adminNotice =
@@ -7094,6 +7220,7 @@ ${notes || "Ninguna"}
 Deseo recibir una cotización personalizada.`;
 
 
+  window.JGAnalytics.contact("tour_quote");
   window.open(
     wa(message),
     "_blank"
@@ -7397,39 +7524,16 @@ document.getElementById("trackForm")?.addEventListener("submit", async (event)=>
   }
 });
 </script>
-<!-- Eventos de conversión para Meta Pixel -->
+<!-- Contactos medidos por destino del enlace, independiente del idioma -->
 <script>
-document.addEventListener('click', function (event) {
-  const elemento = event.target.closest('a, button');
-
-  if (!elemento || typeof fbq !== 'function') return;
-
-  const texto = (elemento.textContent || '').trim().toLowerCase();
-  const enlace = (elemento.getAttribute('href') || '').toLowerCase();
-
-  /* Clic en el botón de reserva */
-  if (
-    texto === 'reservar' ||
-    texto.includes('generar reserva') ||
-    texto.includes('confirmar reserva')
-  ) {
-    fbq('track', 'Lead', {
-      content_name: 'Solicitud de reserva web'
-    });
-  }
-
-  /* Clic en cualquier enlace de WhatsApp */
-  if (
-    enlace.includes('wa.me') ||
-    enlace.includes('whatsapp.com') ||
-    texto === 'whatsapp'
-  ) {
-    fbq('track', 'Contact', {
-      content_name: 'Contacto por WhatsApp'
-    });
-  }
+document.addEventListener("click", function(event){
+  const link = event.target.closest("a[href]");
+  if(!link) return;
+  let url;
+  try{ url = new URL(link.href,location.href); }catch(error){ return; }
+  if(!["wa.me","api.whatsapp.com","web.whatsapp.com","whatsapp.com"].includes(url.hostname)) return;
+  window.JGAnalytics.contact(link.id === "manualWhatsapp" ? "custom_quote" : "general");
 });
 </script>
-<!-- Fin de eventos de conversión -->
 </body>
 </html>
