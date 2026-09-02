@@ -128,6 +128,37 @@ window.JGAnalytics = (function(){
 })();
 function registrarReservaMedida(code,total){ window.JGAnalytics.booked(code,total); }
 
+// Preserve real Meta click/browser identifiers for the booking's server event.
+window.JGMetaAttribution = (function(){
+  const key = 'jg_meta_click_v1';
+  const validFbc = v => typeof v === 'string' && /^fb\.\d+\.\d{13}\.[A-Za-z0-9_-]+$/.test(v) && v.length <= 1200;
+  const validFbp = v => typeof v === 'string' && /^fb\.\d+\.\d{13}\.\d+$/.test(v) && v.length <= 200;
+  function cookie(name){
+    try {
+      const part = document.cookie.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='));
+      return part ? decodeURIComponent(part.slice(name.length+1)) : '';
+    } catch { return ''; }
+  }
+  let click = '';
+  const landingId = new URLSearchParams(location.search).get('fbclid');
+  try { const stored=sessionStorage.getItem(key); if(validFbc(stored))click=stored; } catch {}
+  const existing = cookie('_fbc');
+  if(landingId && /^[A-Za-z0-9_-]{1,1024}$/.test(landingId)){
+    click = validFbc(existing) && existing.endsWith('.'+landingId)
+      ? existing : 'fb.1.'+Date.now()+'.'+landingId;
+  } else if(validFbc(existing)) click=existing;
+  if(click){ try {sessionStorage.setItem(key,click);} catch {} }
+  return {get(){
+    const result={};
+    const fbc=click || cookie('_fbc');
+    const fbp=cookie('_fbp');
+    if(validFbc(fbc))result.fbc=fbc;
+    if(validFbp(fbp))result.fbp=fbp;
+    return result;
+  }};
+})();
+
+
 </script>
 
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -7001,6 +7032,7 @@ async function(event){
       prioridad: "Normal",
       sync_key: code,
       datos: {
+        meta_attribution: window.JGMetaAttribution.get(),
         code,
         codigo: code,
         estado: "NUEVA",
