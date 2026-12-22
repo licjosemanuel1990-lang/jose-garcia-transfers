@@ -60,8 +60,9 @@ window.JGT_CONFIG = {
     { a: "sdq",  b: "colonial", usd: 40 },
     { a: "sdq",  b: "centro",   usd: 45 },
     { a: "sdq",  b: "sanpedro", usd: 45 },
-    { a: "sdq",  b: "romana",   usd: 90 },
-    { a: "sdq",  b: "bayahibe", usd: 95 },
+    { a: "sdq",  b: "romana",   usd: 100 },
+    { a: "sdq",  b: "cruceroromana", usd: 105 },
+    { a: "sdq",  b: "bayahibe", usd: 105 },
     { a: "sdq",  b: "punta",    usd: 150 },
     { a: "sdq",  b: "uvero",    usd: 165 },
 
