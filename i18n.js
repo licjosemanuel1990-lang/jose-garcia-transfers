@@ -63,6 +63,8 @@
 
     /* ---- Traslados ---- */
     "Reservas | José García Transporte": "Bookings | José García Transporte",
+    "Traslados privados desde Las Américas (SDQ) | José García Transporte": "Private transfers from Santo Domingo (SDQ) | José García Transporte",
+    "Santo Domingo": "Santo Domingo",
     "Reserva tu traslado privado de forma rápida, segura y sin pagos anticipados.": "Book your private transfer quickly, safely and with no prepayment.",
     "Atención personalizada": "Personal service",
     "Pago al abordar": "Pay when you board",

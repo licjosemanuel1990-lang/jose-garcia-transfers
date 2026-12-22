@@ -382,5 +382,10 @@
 
   // Valores iniciales útiles: ruta más solicitada
   els.origin.value = "sdq";
+  /* Enlaces de las páginas por zona: ?de=boca&a=juan deja elegida la ruta */
+  ["de", "a"].forEach(function (k) {
+    var m = location.search.match(new RegExp("[?&]" + k + "=([a-z]+)\\b"));
+    if (m && placeById[m[1]]) (k === "de" ? els.origin : els.destination).value = m[1];
+  });
   syncUI();
 })();
