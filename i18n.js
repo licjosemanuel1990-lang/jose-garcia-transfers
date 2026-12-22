@@ -20,8 +20,8 @@
 
   var EN = {
     /* ---- Comunes ---- */
-    "Moviendo Personas. Creando Confianza.": "Moving People. Building Trust.",
-    "· Moviendo Personas. Creando Confianza.": "· Moving People. Building Trust.",
+    "Más que un servicio, es confianza.": "More than a service, it’s trust.",
+    "· Más que un servicio, es confianza.": "· More than a service, it’s trust.",
     "🚐 Traslados": "🚐 Transfers",
     "🏝️ Tours y excursiones": "🏝️ Tours & excursions",
     "👇 ¿Qué quieres reservar? Elige una opción:": "👇 What would you like to book? Choose one:",
